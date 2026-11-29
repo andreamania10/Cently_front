@@ -55,6 +55,25 @@
   }
 }
 
+/* Llista de despeses sota el calendari */
+.llista-despeses {
+  max-height: 22rem;
+  overflow-y: auto;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .3rem 0;
+    border-bottom: 1px solid var(--bs-border-color);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
 .filtre {
   width: auto;
   min-width: 12rem;

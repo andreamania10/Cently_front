@@ -209,6 +209,35 @@
           @if (totalLimit > 0) {
             <p class="small text-muted mb-2">de {{ totalLimit | number:'1.2-2' }} € de límit entre totes les categories</p>
           }
+          @if (allVisibleExpenses.length) {
+            <button type="button" class="btn btn-link btn-sm p-0 mb-2 d-block"
+              (click)="showExpenseList = !showExpenseList" [attr.aria-expanded]="showExpenseList">
+              {{ showExpenseList ? 'Amaga les despeses' : 'Veure les despeses (' + allVisibleExpenses.length + ')' }}
+            </button>
+          }
+          @if (showExpenseList && allVisibleExpenses.length) {
+            <ul class="llista-despeses list-unstyled small mb-2">
+              @for (e of allVisibleExpenses; track e.id) {
+                <li>
+                  <span>
+                    {{ e.date | date:'dd/MM' }} · {{ e.description }}
+                    <span class="text-muted d-block">{{ e.categoryName }}</span>
+                  </span>
+                  <span class="text-nowrap">
+                    {{ e.amount | number:'1.2-2' }} €
+                    @if (!readOnly) {
+                      <button type="button" class="btn btn-sm btn-link text-danger p-0 ms-2" (click)="deleteExpense(e.id)"
+                        aria-label="Eliminar despesa">✕</button>
+                    }
+                  </span>
+                </li>
+              }
+              <li class="fw-semibold">
+                <span>Total</span>
+                <span class="text-nowrap">{{ totalSpent | number:'1.2-2' }} €</span>
+              </li>
+            </ul>
+          }
           @if (!isToday) {
             <button type="button" class="btn btn-sm btn-outline-secondary" (click)="goToToday()">Torna a avui</button>
           }

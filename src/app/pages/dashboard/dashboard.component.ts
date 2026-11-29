@@ -41,6 +41,9 @@ export class DashboardComponent implements OnInit {
   incomeDesc = '';
   incomeAmount: number | null = null;
 
+  // calendari: llista de totes les despeses (per repassar imports)
+  showExpenseList = false;
+
   // cerca i filtre
   search = '';
   filterCategoryId: number | null = null;
@@ -236,6 +239,13 @@ export class DashboardComponent implements OnInit {
 
   get totalLimit(): number {
     return this.categories.reduce((sum, c) => sum + Number(c.limit_amount), 0);
+  }
+
+  /** Totes les despeses del mes fins al dia triat, de totes les categories, ordenades per data. */
+  get allVisibleExpenses(): (Expense & { categoryName: string })[] {
+    return this.categories
+      .flatMap(c => this.visibleExpenses(c).map(e => ({ ...e, categoryName: c.name })))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
   }
 
   /** Ingressos del mes fins al dia triat. */
